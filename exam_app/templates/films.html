@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}ფილმები{% endblock %}
+
+{% block content %}
+<h2 style="text-align:center;">ფილმების სია</h2>
+
+<ul style="list-style:none; padding:0; margin-top:30px;">
+{% for name, rating in films.items %}
+    <li style="background:#f9f9f9; padding:15px; margin:10px 0; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1); transition:0.3s;">
+        <strong style="font-size:1.2rem;">{{ name }}</strong>  
+        <span style="float:right; font-weight:bold;">IMDB: {{ rating }}</span>
+        <br>
+        {% if rating > 8 %}
+            <span style="color:green;">✅ კარგი ფილმია</span>
+        {% else %}
+            <span style="color:#999;">სტანდარტული ფილმია</span>
+        {% endif %}
+    </li>
+{% endfor %}
+</ul>
+
+<div style="text-align:center; margin-top:20px;">
+    <a href="{% url 'home' %}">
+        <button>⬅ დაბრუნება მთავარზე</button>
+    </a>
+</div>
+{% endblock %}
